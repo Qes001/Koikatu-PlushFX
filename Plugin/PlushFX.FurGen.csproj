@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  PlushFX.FurGen —— 给 PlushFX 材质生成真实毛发几何的 BepInEx 插件
+
+  依赖游戏目录里的托管程序集，所以 KoiRoot 必须是装好 BepInEx 5 的 KK 本体：
+    命令行：msbuild Plugin\PlushFX.FurGen.csproj /p:KoiRoot=D:\Game\Koikatu
+    默认值：E:\game\GDAkk\Koikatu
+
+  输出：..\KK_PlushFX_FurGen.dll（仓库根目录，和 KK_PlushFX.zipmod 放一起）
+
+  没有 MSBuild 的时候直接用根目录的 build.ps1，它内部调 csc.exe，效果一样。
+-->
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+
+  <PropertyGroup>
+    <KoiRoot Condition="'$(KoiRoot)' == ''">E:\game\GDAkk\Koikatu</KoiRoot>
+    <ManagedPath>$(KoiRoot)\Koikatu_Data\Managed</ManagedPath>
+    <BepInExPath>$(KoiRoot)\BepInEx\core</BepInExPath>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <Configuration Condition="'$(Configuration)' == ''">Release</Configuration>
+    <Platform Condition="'$(Platform)' == ''">AnyCPU</Platform>
+    <ProjectGuid>{8E2A6C1D-4F3B-4A6E-9C3A-1B7D2E5F0A41}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <RootNamespace>PlushFX.FurGen</RootNamespace>
+    <AssemblyName>KK_PlushFX_FurGen</AssemblyName>
+    <TargetFrameworkVersion>v3.5</TargetFrameworkVersion>
+    <!-- 用游戏自带的 mscorlib/System（2.0 版本号），否则 Unity 5.6 的 Mono 绑定不上 -->
+    <NoStdLib>true</NoStdLib>
+    <NoConfig>true</NoConfig>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <AutoGenerateBindingRedirects>false</AutoGenerateBindingRedirects>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)' == 'Debug'">
+    <OutputPath>..\</OutputPath>
+    <DebugType>full</DebugType>
+    <DebugSymbols>true</DebugSymbols>
+    <Optimize>false</Optimize>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <OutputPath>..\</OutputPath>
+    <DebugType>none</DebugType>
+    <Optimize>true</Optimize>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <LangVersion>5</LangVersion>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="FurGenPlugin.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="mscorlib">
+      <HintPath>$(ManagedPath)\mscorlib.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System">
+      <HintPath>$(ManagedPath)\System.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Core">
+      <HintPath>$(ManagedPath)\System.Core.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine">
+      <HintPath>$(ManagedPath)\UnityEngine.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="BepInEx">
+      <HintPath>$(BepInExPath)\BepInEx.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+  </ItemGroup>
+
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

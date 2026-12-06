@@ -1,0 +1,34 @@
+# ---------------- Unity ----------------
+UnityProject/[Ll]ibrary/
+UnityProject/[Tt]emp/
+UnityProject/[Oo]bj/
+UnityProject/[Bb]uild/
+UnityProject/[Bb]uilds/
+UnityProject/[Ll]ogs/
+UnityProject/[Uu]ser[Ss]ettings/
+UnityProject/.vs/
+UnityProject/*.csproj
+UnityProject/*.sln
+UnityProject/*.user
+UnityProject/*.pidb
+UnityProject/*.booproj
+UnityProject/*.svd
+UnityProject/*.pdb
+UnityProject/*.mdb
+UnityProject/*.opendb
+UnityProject/*.VC.db
+
+# ---------------- 构建产物（用发行版附件分发） ----------------
+abdata/
+KK_PlushFX.zipmod
+KK_PlushFX_FurGen.dll
+Plugin/bin/
+*.bak_*
+
+# ---------------- 日志 / 临时 ----------------
+unity_build.log
+unity_verify.log
+UnityProject/*.log
+QQ截图*.png
+Thumbs.db
+*.tmp

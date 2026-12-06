@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<manifest schema-ver="1">
+	<guid>MUSE.PlushFX</guid>
+	<name>PlushFX Shader</name>
+	<version>1.0.0</version>
+	<author>MUSE</author>
+	<description>MaterialEditor 毛绒 / 绒面着色器：壳层绒毛，可做针织布边的细碎绒边，也可做毛领毛球的蓬松长毛。</description>
+	<website></website>
+	<MaterialEditor>
+		<Shader Name="PlushFX" AssetBundle="chara/plushfx.unity3d">
+
+			<!-- ============ 1 基础外观 ============ -->
+			<Property Name="MainTex" Type="Texture" Category="1 基础外观（贴图/透明度）" />
+			<Property Name="Color" Type="Color" DefaultValue="1,1,1,1" Category="1 基础外观（贴图/透明度）" />
+			<Property Name="AlphaMask" Type="Texture" Category="1 基础外观（贴图/透明度）" />
+			<Property Name="UseAlphaMask" Type="Float" Range="0,1" DefaultValue="0" Category="1 基础外观（贴图/透明度）" />
+			<Property Name="Alpha" Type="Float" Range="0,2" DefaultValue="1" Category="1 基础外观（贴图/透明度）" />
+			<Property Name="UseCutoff" Type="Float" Range="0,1" DefaultValue="0" Category="1 基础外观（贴图/透明度）" />
+			<Property Name="Cutoff" Type="Float" Range="0,1" DefaultValue="0.5" Category="1 基础外观（贴图/透明度）" />
+
+			<!-- ============ 2 卡通光照 ============ -->
+			<Property Name="ShadeColor" Type="Color" DefaultValue="1,1,1,1" Category="2 卡通光照" />
+			<Property Name="ShadeShift" Type="Float" Range="-1,1" DefaultValue="0" Category="2 卡通光照" />
+			<Property Name="ShadeToony" Type="Float" Range="0,1" DefaultValue="0.8" Category="2 卡通光照" />
+			<Property Name="AmbientPower" Type="Float" Range="0,2" DefaultValue="1" Category="2 卡通光照" />
+
+			<!-- ============ 3 毛绒（核心） ============ -->
+			<Property Name="FurLength" Type="Float" Range="0,0.03" DefaultValue="0.01" Category="3 毛绒（长度/密度/颜色）" />
+			<Property Name="FurDensity" Type="Float" Range="0,1" DefaultValue="0.95" Category="3 毛绒（长度/密度/颜色）" />
+			<Property Name="FurEdge" Type="Float" Range="0,1" DefaultValue="0.45" Category="3 毛绒（长度/密度/颜色）" />
+			<Property Name="FurOpacity" Type="Float" Range="0,1" DefaultValue="0.95" Category="3 毛绒（长度/密度/颜色）" />
+			<Property Name="FurRootDark" Type="Float" Range="0,1" DefaultValue="0.15" Category="3 毛绒（长度/密度/颜色）" />
+			<Property Name="FurColor" Type="Color" DefaultValue="1,1,1,1" Category="3 毛绒（长度/密度/颜色）" />
+			<Property Name="FurTipColor" Type="Color" DefaultValue="1,1,1,1" Category="3 毛绒（长度/密度/颜色）" />
+			<Property Name="FurUseAlbedo" Type="Float" Range="0,1" DefaultValue="0" Category="3 毛绒（长度/密度/颜色）" />
+			<Property Name="FurSheen" Type="Float" Range="0,4" DefaultValue="0.6" Category="3 毛绒（长度/密度/颜色）" />
+			<Property Name="FurShade" Type="Float" Range="0,1" DefaultValue="0.9" Category="3 毛绒（长度/密度/颜色）" />
+			<Property Name="FurGravity" Type="Float" Range="0,2" DefaultValue="0.25" Category="3 毛绒（长度/密度/颜色）" />
+
+			<!-- ============ 4 毛发走向 / 遮罩 ============ -->
+			<Property Name="FurStrandTiling" Type="Float" Range="1,2000" DefaultValue="1500" Category="4 毛丝密度与走向" />
+			<Property Name="FurStrandWidth" Type="Float" Range="0.05,1" DefaultValue="0.8" Category="4 毛丝密度与走向" />
+			<Property Name="FurStrandJitter" Type="Float" Range="0,1" DefaultValue="0.5" Category="4 毛丝密度与走向" />
+			<Property Name="FurLengthVar" Type="Float" Range="0,1" DefaultValue="0.45" Category="4 毛丝密度与走向" />
+			<Property Name="FurFlow" Type="Float" Range="0,1" DefaultValue="0.2" Category="4 毛丝密度与走向" />
+			<Property Name="FurFlowAngle" Type="Float" Range="-1,360" DefaultValue="270" Category="4 毛丝密度与走向" />
+			<Property Name="FurMap" Type="Texture" Category="4 毛丝密度与走向" />
+			<Property Name="FurUseMap" Type="Float" Range="0,1" DefaultValue="0" Category="4 毛丝密度与走向" />
+			<Property Name="FurMask" Type="Texture" Category="4 毛丝密度与走向" />
+
+			<!-- ============ 5 毛发片（需装 PlushFX.FurGen 插件） ============ -->
+			<Property Name="FurFins" Type="Float" Range="0,3" DefaultValue="1" Category="5 毛发片（需 FurGen 插件）" />
+			<Property Name="FurFinWidth" Type="Float" Range="0,0.01" DefaultValue="0.0025" Category="5 毛发片（需 FurGen 插件）" />
+
+			<!-- ============ 6 渲染选项 ============ -->
+			<Property Name="CullMode" Type="Float" Range="0,2" DefaultValue="2" Category="6 渲染选项（一般不用改）" />
+			<Property Name="ZWriteMode" Type="Float" Range="0,1" DefaultValue="1" Category="6 渲染选项（一般不用改）" />
+
+		</Shader>
+
+		<!-- 毛发片专用着色器：由 PlushFX.FurGen 插件自动套用，不要手动选择 -->
+		<Shader Name="PlushFurFins" AssetBundle="chara/plushfx.unity3d" />
+	</MaterialEditor>
+</manifest>
